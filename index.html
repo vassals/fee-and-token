@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Estimate blockchain transaction fees and AI token costs in your browser. Live public rates, manual inputs, no API keys.">
+  <meta property="og:title" content="Fee &amp; Token — Blockchain Fees and AI Costs">
+  <meta property="og:description" content="Estimate blockchain transaction fees and AI token costs with live rates and editable assumptions.">
+  <meta property="og:type" content="website">
+  <meta name="referrer" content="no-referrer">
+  <title>Fee &amp; Token — Blockchain Fees and AI Costs</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top"><img src="assets/icon.svg" width="34" height="34" alt=""> Fee &amp; Token</a>
+    <a href="https://github.com/vassals/fee-and-token">View source ↗</a>
+  </header>
+  <main class="shell" id="top">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow"><span aria-hidden="true"></span> Browser-based cost calculator</p>
+      <h1 id="title">Know the cost<br> <strong>before you run it.</strong></h1>
+      <p>Estimate network fees before a transaction and model costs before an API run. Use live public rates or enter your own. No wallet or API key needed.</p>
+      <nav class="jump" aria-label="Calculators">
+        <a class="primary" href="#chain">Estimate network fees ↓</a>
+        <a href="#ai">Estimate AI costs ↓</a>
+      </nav>
+    </section>
+    <noscript><p class="warning">Enable JavaScript to use the calculators. The wallet addresses below are available without JavaScript.</p></noscript>
+    <div class="workbench">
+      <section class="panel chain" id="chain" aria-labelledby="chain-title">
+        <header><p class="kicker">01 / Web3</p><h2 id="chain-title">Network fees</h2><p>Estimate the cost of one transaction.</p></header>
+        <div class="fields">
+          <label>Network <select id="network"><option value="ethereum">Ethereum</option><option value="optimism">OP Mainnet</option><option value="ink">Ink</option><option value="classic">Ethereum Classic</option><option value="bitcoin">Bitcoin</option></select></label>
+          <label><span id="size-label">Gas used</span><input id="size" type="number" min="1" max="1000000000" step="1" value="21000" aria-describedby="network-note" inputmode="numeric"></label>
+          <label>Rate source<select id="gas-mode"><option value="live">Live network rate</option><option value="manual">Manual rate</option></select></label>
+          <label id="tier-field">Speed<select id="tier"><option value="slow">Economy</option><option value="average" selected>Standard</option><option value="fast">Fast</option></select></label>
+          <label id="manual-gas-field" hidden><span id="price-label">Gas price (gwei)</span><input id="manual-gas" type="number" min="0" max="1000000000" step="any" inputmode="decimal"></label>
+          <label id="manual-usd-field" hidden><span id="usd-label">USD per ETH (optional)</span><input id="manual-usd" type="number" min="0" max="1000000000000" step="any" inputmode="decimal"></label>
+        </div>
+        <p class="note" id="network-note"></p>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <p>Estimated network fee</p><output id="gas-total">—</output><small id="gas-detail">Waiting for rates…</small>
+        </div>
+        <div class="panel-meta"><p class="note" id="gas-status" role="status">Loading…</p><button type="button" id="gas-refresh">Refresh</button></div>
+        <p class="note source">Sources: <a href="https://docs.blockscout.com/">Blockscout</a> · <a href="https://mempool.space/docs/api">mempool.space</a></p>
+      </section>
+      <section class="panel ai" id="ai" aria-labelledby="ai-title">
+        <header><p class="kicker">02 / AI</p><h2 id="ai-title">AI token costs</h2><p>Budget a batch of text requests.</p></header>
+        <div class="fields">
+          <label class="full">Rate source<select id="ai-mode"><option value="catalog">OpenRouter catalog</option><option value="manual">Manual rates</option></select></label>
+          <label class="full" id="search-field">Find a model<input id="model-search" type="search" placeholder="Model name or provider" autocomplete="off"></label>
+          <label class="full" id="model-field">Model<select id="model" disabled aria-describedby="ai-status"><option>Loading models…</option></select></label>
+          <label id="input-price-field" hidden>Input (USD / 1M)<input id="input-price" type="number" min="0" max="1000000000" step="any" inputmode="decimal"></label>
+          <label id="output-price-field" hidden>Output (USD / 1M)<input id="output-price" type="number" min="0" max="1000000000" step="any" inputmode="decimal"></label>
+          <label class="full" id="request-price-field" hidden>Fixed fee (USD / request, optional)<input id="request-price" type="number" min="0" max="1000000000" step="any" inputmode="decimal"></label>
+          <label>Input tokens / request<input id="input-tokens" type="number" min="0" max="1000000000" step="1" value="2000" inputmode="numeric"></label>
+          <label>Output tokens / request<input id="output-tokens" type="number" min="0" max="1000000000" step="1" value="500" inputmode="numeric"></label>
+          <label class="full">Number of requests<input id="requests" type="number" min="1" max="1000000000" step="1" value="1000" inputmode="numeric"></label>
+        </div>
+        <p class="note" id="ai-rates">Text rates only. Estimates exclude cache pricing, tools, taxes and provider fees not listed here.</p>
+        <div class="result" aria-live="polite" aria-atomic="true">
+          <p>Estimated batch cost</p><output id="ai-total">—</output><small id="ai-detail">Waiting for rates…</small>
+        </div>
+        <div class="panel-meta"><p class="note" id="ai-status" role="status">Loading…</p><button type="button" id="ai-refresh">Refresh</button></div>
+        <p class="note source">Source: <a href="https://openrouter.ai/docs/guides/overview/models">OpenRouter pricing catalog</a></p>
+      </section>
+    </div>
+    <section class="support" id="support" aria-labelledby="support-title">
+      <div><p class="kicker">Keep it free</p><h2 id="support-title">Support / Buy me a coffee (Crypto)</h2><p>If this tool saved you time, you can leave a tip. Double-check the asset and network in your wallet before sending.</p></div>
+      <ul class="wallets">
+        <li><div><strong>EVM (ETH / BNB / USDC / USDT)</strong><code>0x4270576a87DA56553394cB18f83893d076db7037</code></div><button type="button" aria-label="Copy EVM address">Copy</button></li>
+        <li><div><strong>SOL / USDC (Solana)</strong><code>C77QsYWRUedfQ1US7CrQWzsEkR6WrHhEFeVWYrxEdjVt</code></div><button type="button" aria-label="Copy Solana address">Copy</button></li>
+        <li><div><strong>USDT (TRC-20)</strong><code>TEm6brM8ah5VPL2Hn3q69EUWmozxrqGjBm</code></div><button type="button" aria-label="Copy TRON address">Copy</button></li>
+        <li><div><strong>BTC (Bitcoin mainnet)</strong><code>bc1q6pmkcmmsg6txjhcqfnqqz03ag40qdx5kmsel83</code></div><button type="button" aria-label="Copy Bitcoin address">Copy</button></li>
+      </ul>
+      <p class="note" id="copy-status" role="status"></p>
+    </section>
+  </main>
+  <footer class="shell footer"><p>Estimates only. No transactions or model requests are sent. Inputs stay on this page.</p><a href="https://github.com/vassals">Built by vassals ↗</a></footer>
+</body>
+</html>
